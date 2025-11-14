@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABTRONIX - IT Consulting & Cybersecurity Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1E3A8A;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --background: #F9FAFB;
+            --text: #111827;
+            --white: #FFFFFF;
+            --gray-light: #E5E7EB;
+            --gray: #6B7280;
+            --card-bg: #FFFFFF;
+            --footer-bg: #1E3A8A;
+            --header-bg: #FFFFFF;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --primary: #3B82F6;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --background: #111827;
+            --text: #F9FAFB;
+            --white: #1F2937;
+            --gray-light: #374151;
+            --gray: #9CA3AF;
+            --card-bg: #1F2937;
+            --footer-bg: #111827;
+            --header-bg: #1F2937;
+            --shadow: rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background-color: var(--background);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            background-color: #d97706;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--header-bg);
+            box-shadow: 0 2px 10px var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-right: 1rem;
+            transition: color 0.3s;
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+        }
+
+        .language-switcher {
+            display: flex;
+            margin-left: 1rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .language-switcher button {
+            background: var(--white);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            padding: 0.5rem 0.75rem;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+
+        .language-switcher button.active {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+            z-index: 1001;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background-color: var(--header-bg);
+            box-shadow: 0 5px 10px var(--shadow);
+            padding: 1rem 0;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            padding: 0 1.5rem;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 1rem;
+        }
+
+        .mobile-nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            display: block;
+            padding: 0.5rem 0;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .mobile-nav-links a:hover, .mobile-nav-links a.active {
+            color: var(--primary);
+        }
+
+        .mobile-controls {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .mobile-language-switcher {
+            display: flex;
+            border: 1px solid var(--gray-light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .mobile-language-switcher button {
+            background: var(--white);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            padding: 0.5rem 0.75rem;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+
+        .mobile-language-switcher button.active {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+            color: var(--white);
+            padding: 10rem 0 5rem;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding-right: 2rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px var(--shadow);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .service-icon i {
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--card-bg);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-text {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-details {
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        .contact-form {
+            flex: 1;
+            background-color: var(--background);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 0.375rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            background-color: var(--white);
+            color: var(--text);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+            bottom: -8px;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Live Chat */
+        .live-chat {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-button i {
+            font-size: 1.5rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                max-width: 720px;
+            }
+            
+            .hero-content, .about-content, .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero-text, .about-text, .contact-info, .contact-form {
+                padding-right: 0;
+                margin-bottom: 2rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links li {
+                margin-left: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                max-width: 540px;
+            }
+            
+            .nav-links, .header-controls {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .service-card {
+                padding: 1.5rem;
+            }
+            
+            .contact-form {
+                padding: 1.5rem;
+            }
+            
+            .page-header {
+                padding: 6rem 0 3rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .page-header p {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .section-title {
+                margin-bottom: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-column h3:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .header-container {
+                padding: 1rem;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .hero {
+                padding: 8rem 0 3rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-text p {
+                font-size: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            h3 {
+                font-size: 1.3rem;
+            }
+            
+            .mobile-controls {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .mobile-language-switcher {
+                align-self: center;
+            }
+            
+            .live-chat {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            
+            .chat-button {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .chat-button i {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container container">
+            <div class="logo">
+                <h1>AB<span>TRONIX</span></h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="./index.html" class="active" data-i18n="nav.home">Home</a></li>
+                    <li><a href="./service.html" data-i18n="nav.services">Services</a></li>
+                    <li><a href="./about.html" data-i18n="nav.about">About</a></li>
+                    <li><a href="./contact.html" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-controls">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="language-switcher">
+                    <button class="active" data-lang="en">EN</button>
+                    <button data-lang="fr">FR</button>
+                </div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu">
+            <ul class="mobile-nav-links">
+                <li><a href="./index.html" class="active" data-i18n="nav.home">Home</a></li>
+                <li><a href="./service.html" data-i18n="nav.services">Services</a></li>
+                <li><a href="./about.html" data-i18n="nav.about">About</a></li>
+                <li><a href="./contact.html" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+            <div class="mobile-controls">
+                <button class="theme-toggle" id="mobileThemeToggle">
+                    <i class="fas fa-moon"></i> <span>Dark Mode</span>
+                </button>
+                <div class="mobile-language-switcher">
+                    <button class="active" data-lang="en">EN</button>
+                    <button data-lang="fr">FR</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 data-i18n="hero.title">Secure, Connected, and Efficient Digital Solutions</h1>
+                    <p data-i18n="hero.subtitle">ABTRONIX helps organizations transform their digital infrastructure with cutting-edge IT consulting, cybersecurity services, and custom software development.</p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-accent" data-i18n="hero.cta1">Book a Consultation</a>
+                        <a href="#services" class="btn btn-outline" style="color: white; border-color: white;" data-i18n="hero.cta2">Our Services</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="ABTRONIX Technology Solutions">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="services.title">Our Services</h2>
+                <p data-i18n="services.subtitle">Comprehensive IT solutions tailored to your business needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 data-i18n="services.cybersecurity.title">Cybersecurity</h3>
+                    <p data-i18n="services.cybersecurity.description">Risk audits, threat prevention, and compliance solutions for Law 25, PIPEDA, and other regulations to protect your business from digital threats.</p>
+                    <a href="#contact" class="btn btn-outline" data-i18n="services.learnMore">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 data-i18n="services.itConsulting.title">IT Consulting</h3>
+                    <p data-i18n="services.itConsulting.description">Infrastructure setup, maintenance, cloud migration, and digital strategy to optimize your technology investments and operations.</p>
+                    <a href="#contact" class="btn btn-outline" data-i18n="services.learnMore">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 data-i18n="services.development.title">Web & Software Development</h3>
+                    <p data-i18n="services.development.description">Custom website creation, web applications, e-commerce solutions, and software engineering to drive your digital presence.</p>
+                    <a href="#contact" class="btn btn-outline" data-i18n="services.learnMore">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 data-i18n="services.training.title">IT Training</h3>
+                    <p data-i18n="services.training.description">Professional certification courses and end-user digital literacy training to upskill your team and maximize technology adoption.</p>
+                    <a href="#contact" class="btn btn-outline" data-i18n="services.learnMore">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-i18n="services.business.title">Business Consulting</h3>
+                    <p data-i18n="services.business.description">Process automation, digital strategy development, governance frameworks, and ongoing support for business transformation.</p>
+                    <a href="#contact" class="btn btn-outline" data-i18n="services.learnMore">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="about.title">About ABTRONIX</h2>
+                <p data-i18n="about.subtitle">Montreal-based technology experts with a mission to secure and transform businesses</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 data-i18n="about.intro.title">Your Trusted Technology Partner</h3>
+                    <p data-i18n="about.intro.p1">ABTRONIX is a Montreal-based technology firm providing comprehensive IT consulting, cybersecurity services, web and software development, and IT training solutions.</p>
+                    <p data-i18n="about.intro.p2">Our mission is to help organizations remain secure, connected, and efficient through innovative digital solutions tailored to specific business needs.</p>
+                    <p data-i18n="about.intro.p3">With a bilingual team serving clients across Quebec and Ontario, we combine technical expertise with business acumen to deliver measurable results.</p>
+                    
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">150+</div>
+                            <div class="stat-text" data-i18n="about.stats.projects">Projects Completed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-text" data-i18n="about.stats.clients">Happy Clients</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">5+</div>
+                            <div class="stat-text" data-i18n="about.stats.experience">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="ABTRONIX Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="contact.title">Contact Us</h2>
+                <p data-i18n="contact.subtitle">Get in touch for a free 30-minute consultation</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 data-i18n="contact.getInTouch">Let's Start a Conversation</h3>
+                    <p data-i18n="contact.description">Ready to transform your business with secure, innovative technology solutions? Contact us today to discuss your needs.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 data-i18n="contact.location.title">Our Location</h4>
+                                <p data-i18n="contact.location.address">Montreal, Quebec, Canada</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 data-i18n="contact.phone.title">Phone Number</h4>
+                                <p>+1 (514) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 data-i18n="contact.email.title">Email Address</h4>
+                                <p>info@abtronix.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="consultationForm">
+                        <div class="form-group">
+                            <label for="name" data-i18n="contact.form.name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="contact.form.email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service" data-i18n="contact.form.service">Service Interested In</label>
+                            <select id="service" class="form-control" required>
+                                <option value="" data-i18n="contact.form.selectService">Select a service</option>
+                                <option value="cybersecurity" data-i18n="services.cybersecurity.title">Cybersecurity</option>
+                                <option value="it-consulting" data-i18n="services.itConsulting.title">IT Consulting</option>
+                                <option value="web-development" data-i18n="services.development.title">Web & Software Development</option>
+                                <option value="it-training" data-i18n="services.training.title">IT Training</option>
+                                <option value="business-consulting" data-i18n="services.business.title">Business Consulting</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="contact.form.message">Message</label>
+                            <textarea id="message" class="form-control" data-i18n-placeholder="contact.form.messagePlaceholder" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="contact.form.submit">Request Free Consultation</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ABTRONIX</h3>
+                    <p data-i18n="footer.description">Helping organizations remain secure, connected, and efficient through innovative digital solutions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 data-i18n="footer.services">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="./service.html" data-i18n="services.cybersecurity.title">Cybersecurity</a></li>
+                        <li><a href="./service.html" data-i18n="services.itConsulting.title">IT Consulting</a></li>
+                        <li><a href="./service.html" data-i18n="services.development.title">Web Development</a></li>
+                        <li><a href="./service.html" data-i18n="services.training.title">IT Training</a></li>
+                        <li><a href="./service.html" data-i18n="services.business.title">Business Consulting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-i18n="footer.quickLinks">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="./index.html" data-i18n="nav.home">Home</a></li>
+                        <li><a href="./service.html" data-i18n="nav.services">Services</a></li>
+                        <li><a href="./about.html" data-i18n="nav.about">About</a></li>
+                        <li><a href="./contact.html" data-i18n="nav.contact">Contact</a></li>
+                        <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-i18n="footer.newsletter">Newsletter</h3>
+                    <p data-i18n="footer.newsletterDesc">Subscribe to our newsletter for the latest updates in cybersecurity and IT trends.</p>
+                    <form class="newsletter-form">
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your email address" data-i18n-placeholder="footer.emailPlaceholder" required>
+                        </div>
+                        <button type="submit" class="btn btn-accent" style="width: 100%;" data-i18n="footer.subscribe">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ABTRONIX. <span data-i18n="footer.rights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Live Chat -->
+    <div class="live-chat">
+        <div class="chat-button">
+            <i class="fas fa-comments"></i>
+        </div>
+    </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                // Navigation
+                "nav.home": "Home",
+                "nav.services": "Services",
+                "nav.about": "About",
+                "nav.contact": "Contact",
+                
+                // Hero section
+                "hero.title": "Secure, Connected, and Efficient Digital Solutions",
+                "hero.subtitle": "ABTRONIX helps organizations transform their digital infrastructure with cutting-edge IT consulting, cybersecurity services, and custom software development.",
+                "hero.cta1": "Book a Consultation",
+                "hero.cta2": "Our Services",
+                
+                // Services section
+                "services.title": "Our Services",
+                "services.subtitle": "Comprehensive IT solutions tailored to your business needs",
+                "services.learnMore": "Learn More",
+                "services.cybersecurity.title": "Cybersecurity",
+                "services.cybersecurity.description": "Risk audits, threat prevention, and compliance solutions for Law 25, PIPEDA, and other regulations to protect your business from digital threats.",
+                "services.itConsulting.title": "IT Consulting",
+                "services.itConsulting.description": "Infrastructure setup, maintenance, cloud migration, and digital strategy to optimize your technology investments and operations.",
+                "services.development.title": "Web & Software Development",
+                "services.development.description": "Custom website creation, web applications, e-commerce solutions, and software engineering to drive your digital presence.",
+                "services.training.title": "IT Training",
+                "services.training.description": "Professional certification courses and end-user digital literacy training to upskill your team and maximize technology adoption.",
+                "services.business.title": "Business Consulting",
+                "services.business.description": "Process automation, digital strategy development, governance frameworks, and ongoing support for business transformation.",
+                
+                // About section
+                "about.title": "About ABTRONIX",
+                "about.subtitle": "Montreal-based technology experts with a mission to secure and transform businesses",
+                "about.intro.title": "Your Trusted Technology Partner",
+                "about.intro.p1": "ABTRONIX is a Montreal-based technology firm providing comprehensive IT consulting, cybersecurity services, web and software development, and IT training solutions.",
+                "about.intro.p2": "Our mission is to help organizations remain secure, connected, and efficient through innovative digital solutions tailored to specific business needs.",
+                "about.intro.p3": "With a bilingual team serving clients across Quebec and Ontario, we combine technical expertise with business acumen to deliver measurable results.",
+                "about.stats.projects": "Projects Completed",
+                "about.stats.clients": "Happy Clients",
+                "about.stats.experience": "Years Experience",
+                
+                // Contact section
+                "contact.title": "Contact Us",
+                "contact.subtitle": "Get in touch for a free 30-minute consultation",
+                "contact.getInTouch": "Let's Start a Conversation",
+                "contact.description": "Ready to transform your business with secure, innovative technology solutions? Contact us today to discuss your needs.",
+                "contact.location.title": "Our Location",
+                "contact.location.address": "Montreal, Quebec, Canada",
+                "contact.phone.title": "Phone Number",
+                "contact.email.title": "Email Address",
+                "contact.form.name": "Full Name",
+                "contact.form.email": "Email Address",
+                "contact.form.service": "Service Interested In",
+                "contact.form.selectService": "Select a service",
+                "contact.form.message": "Message",
+                "contact.form.messagePlaceholder": "Tell us about your project or requirements...",
+                "contact.form.submit": "Request Free Consultation",
+                
+                // Footer
+                "footer.description": "Helping organizations remain secure, connected, and efficient through innovative digital solutions.",
+                "footer.services": "Services",
+                "footer.quickLinks": "Quick Links",
+                "footer.newsletter": "Newsletter",
+                "footer.newsletterDesc": "Subscribe to our newsletter for the latest updates in cybersecurity and IT trends.",
+                "footer.emailPlaceholder": "Your email address",
+                "footer.subscribe": "Subscribe",
+                "footer.privacy": "Privacy Policy",
+                "footer.rights": "All rights reserved."
+            },
+            fr: {
+                // Navigation
+                "nav.home": "Accueil",
+                "nav.services": "Services",
+                "nav.about": "À propos",
+                "nav.contact": "Contact",
+                
+                // Hero section
+                "hero.title": "Solutions Numériques Sûres, Connectées et Efficaces",
+                "hero.subtitle": "ABTRONIX aide les organisations à transformer leur infrastructure numérique avec des services de conseil en TI, de cybersécurité et de développement de logiciels sur mesure.",
+                "hero.cta1": "Réserver une Consultation",
+                "hero.cta2": "Nos Services",
+                
+                // Services section
+                "services.title": "Nos Services",
+                "services.subtitle": "Solutions informatiques complètes adaptées à vos besoins commerciaux",
+                "services.learnMore": "En Savoir Plus",
+                "services.cybersecurity.title": "Cybersécurité",
+                "services.cybersecurity.description": "Audits de risques, prévention des menaces et solutions de conformité pour la Loi 25, PIPEDA et autres réglementations pour protéger votre entreprise contre les menaces numériques.",
+                "services.itConsulting.title": "Conseil en TI",
+                "services.itConsulting.description": "Configuration d'infrastructure, maintenance, migration vers le cloud et stratégie numérique pour optimiser vos investissements et opérations technologiques.",
+                "services.development.title": "Développement Web & Logiciel",
+                "services.development.description": "Création de sites web personnalisés, applications web, solutions e-commerce et ingénierie logicielle pour renforcer votre présence numérique.",
+                "services.training.title": "Formation en TI",
+                "services.training.description": "Cours de certification professionnelle et formation en littératie numérique pour les utilisateurs finaux pour perfectionner votre équipe et maximiser l'adoption de la technologie.",
+                "services.business.title": "Conseil en Affaires",
+                "services.business.description": "Automatisation des processus, développement de stratégie numérique, cadres de gouvernance et soutien continu pour la transformation des affaires.",
+                
+                // About section
+                "about.title": "À Propos d'ABTRONIX",
+                "about.subtitle": "Experts en technologie basés à Montréal avec pour mission de sécuriser et transformer les entreprises",
+                "about.intro.title": "Votre Partenaire Technologique de Confiance",
+                "about.intro.p1": "ABTRONIX est une firme technologique basée à Montréal offrant des services complets de conseil en TI, de cybersécurité, de développement web et logiciel, et de formation en informatique.",
+                "about.intro.p2": "Notre mission est d'aider les organisations à rester sécurisées, connectées et efficaces grâce à des solutions numériques innovantes adaptées à leurs besoins commerciaux spécifiques.",
+                "about.intro.p3": "Avec une équipe bilingue desservant des clients au Québec et en Ontario, nous combinons l'expertise technique et le sens des affaires pour fournir des résultats mesurables.",
+                "about.stats.projects": "Projets Complétés",
+                "about.stats.clients": "Clients Satisfaits",
+                "about.stats.experience": "Années d'Expérience",
+                
+                // Contact section
+                "contact.title": "Contactez-Nous",
+                "contact.subtitle": "Contactez-nous pour une consultation gratuite de 30 minutes",
+                "contact.getInTouch": "Commençons une Conversation",
+                "contact.description": "Prêt à transformer votre entreprise avec des solutions technologiques sécurisées et innovantes? Contactez-nous dès aujourd'hui pour discuter de vos besoins.",
+                "contact.location.title": "Notre Emplacement",
+                "contact.location.address": "Montréal, Québec, Canada",
+                "contact.phone.title": "Numéro de Téléphone",
+                "contact.email.title": "Adresse Courriel",
+                "contact.form.name": "Nom Complet",
+                "contact.form.email": "Adresse Courriel",
+                "contact.form.service": "Service d'Intérêt",
+                "contact.form.selectService": "Sélectionnez un service",
+                "contact.form.message": "Message",
+                "contact.form.messagePlaceholder": "Parlez-nous de votre projet ou de vos exigences...",
+                "contact.form.submit": "Demander une Consultation Gratuite",
+                
+                // Footer
+                "footer.description": "Aider les organisations à rester sécurisées, connectées et efficaces grâce à des solutions numériques innovantes.",
+                "footer.services": "Services",
+                "footer.quickLinks": "Liens Rapides",
+                "footer.newsletter": "Bulletin d'Information",
+                "footer.newsletterDesc": "Abonnez-vous à notre bulletin d'information pour les dernières mises à jour en cybersécurité et tendances TI.",
+                "footer.emailPlaceholder": "Votre adresse email",
+                "footer.subscribe": "S'abonner",
+                "footer.privacy": "Politique de Confidentialité",
+                "footer.rights": "Tous droits réservés."
+            }
+        };
+
+        // Current language
+        let currentLang = 'en';
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+        
+        // Language Switcher
+        const languageButtons = document.querySelectorAll('.language-switcher button, .mobile-language-switcher button');
+        
+        languageButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                languageButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Change language
+                const lang = button.getAttribute('data-lang');
+                changeLanguage(lang);
+            });
+        });
+        
+        // Function to change language
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // Update placeholder texts
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[lang] && translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                }
+            });
+        }
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or default to light
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            body.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            mobileThemeToggle.innerHTML = '<i class="fas fa-sun"></i> <span>Light Mode</span>';
+        }
+        
+        themeToggle.addEventListener('click', toggleTheme);
+        mobileThemeToggle.addEventListener('click', toggleTheme);
+        
+        function toggleTheme() {
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                mobileThemeToggle.innerHTML = '<i class="fas fa-moon"></i> <span>Dark Mode</span>';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                mobileThemeToggle.innerHTML = '<i class="fas fa-sun"></i> <span>Light Mode</span>';
+            }
+        }
+        
+        // Form Submission
+        const consultationForm = document.getElementById('consultationForm');
+        
+        consultationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real implementation, this would send the form data to a server
+            alert(currentLang === 'en' 
+                ? `Thank you ${name}! Your consultation request for ${service} has been received. We will contact you at ${email} shortly.`
+                : `Merci ${name}! Votre demande de consultation pour ${service} a été reçue. Nous vous contacterons à ${email} sous peu.`);
+            
+            // Reset form
+            consultationForm.reset();
+        });
+        
+        // Newsletter Form Submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = newsletterForm.querySelector('input[type="email"]').value;
+            
+            // In a real implementation, this would subscribe the user to a newsletter
+            alert(currentLang === 'en' 
+                ? `Thank you for subscribing with ${email}! You will receive our updates soon.`
+                : `Merci de vous être abonné avec ${email}! Vous recevrez bientôt nos mises à jour.`);
+            
+            // Reset form
+            newsletterForm.reset();
+        });
+        
+        // Live Chat Button
+        const chatButton = document.querySelector('.chat-button');
+        
+        chatButton.addEventListener('click', () => {
+            alert(currentLang === 'en'
+                ? 'Live chat feature would open here. In a real implementation, this would connect to a live chat service.'
+                : 'La fonction de chat en direct s\'ouvrirait ici. Dans une implémentation réelle, cela se connecterait à un service de chat en direct.');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

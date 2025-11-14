@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - ABTRONIX | IT Consulting & Cybersecurity</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1E3A8A;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --background: #F9FAFB;
+            --text: #111827;
+            --white: #FFFFFF;
+            --gray-light: #E5E7EB;
+            --gray: #6B7280;
+            --card-bg: #FFFFFF;
+            --footer-bg: #1E3A8A;
+            --header-bg: #FFFFFF;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --primary: #3B82F6;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --background: #111827;
+            --text: #F9FAFB;
+            --white: #1F2937;
+            --gray-light: #374151;
+            --gray: #9CA3AF;
+            --card-bg: #1F2937;
+            --footer-bg: #111827;
+            --header-bg: #1F2937;
+            --shadow: rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background-color: var(--background);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            background-color: #d97706;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--header-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-right: 1rem;
+            transition: color 0.3s;
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+        }
+
+        .language-switcher {
+            display: flex;
+            margin-left: 1rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .language-switcher button {
+            background: var(--white);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            padding: 0.5rem 0.75rem;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+
+        .language-switcher button.active {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background-color: var(--header-bg);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            padding: 0 1.5rem;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 1rem;
+        }
+
+        .mobile-nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            display: block;
+            padding: 0.5rem 0;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .mobile-nav-links a:hover, .mobile-nav-links a.active {
+            color: var(--primary);
+        }
+
+        .mobile-controls {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .mobile-language-switcher {
+            display: flex;
+            border: 1px solid var(--gray-light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .mobile-language-switcher button {
+            background: var(--white);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            padding: 0.5rem 0.75rem;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+
+        .mobile-language-switcher button.active {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+            color: var(--white);
+            padding: 8rem 0 4rem;
+            margin-top: 70px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* About Intro */
+        .about-intro {
+            background-color: var(--card-bg);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-text {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Mission & Values */
+        .mission-values {
+            background-color: var(--background);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow);
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .value-icon i {
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+
+        /* Leadership Team */
+        .leadership-team {
+            background-color: var(--card-bg);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            background-color: var(--background);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+
+        .member-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .team-member:hover .member-image img {
+            transform: scale(1.05);
+        }
+
+        .member-info {
+            padding: 1.5rem;
+        }
+
+        .member-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .member-role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .member-bio {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--background);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px var(--shadow);
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .testimonial-text:before,
+        .testimonial-text:after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.2;
+            position: absolute;
+        }
+
+        .testimonial-text:before {
+            top: -20px;
+            left: -10px;
+        }
+
+        .testimonial-text:after {
+            bottom: -40px;
+            right: -10px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .author-company {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .cta-section h2 {
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+            bottom: -8px;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Newsletter Form */
+        .newsletter-form {
+            margin-top: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 0.375rem;
+            background-color: var(--white);
+            color: var(--text);
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Live Chat */
+        .live-chat {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-button i {
+            font-size: 1.5rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                max-width: 720px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-text {
+                margin-bottom: 2rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links li {
+                margin-left: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                max-width: 540px;
+            }
+            
+            .nav-links, .header-controls {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .page-header {
+                padding: 6rem 0 3rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .page-header p {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .section-title {
+                margin-bottom: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-column h3:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .header-container {
+                padding: 1rem;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            h3 {
+                font-size: 1.3rem;
+            }
+            
+            .mobile-controls {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .mobile-language-switcher {
+                align-self: center;
+            }
+            
+            .live-chat {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            
+            .chat-button {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .chat-button i {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container container">
+            <div class="logo">
+                <h1>AB<span>TRONIX</span></h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-controls">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="language-switcher">
+                    <button class="active" data-lang="en">EN</button>
+                    <button data-lang="fr">FR</button>
+                </div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu">
+            <ul class="mobile-nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="mobile-controls">
+                <button class="theme-toggle" id="mobileThemeToggle">
+                    <i class="fas fa-moon"></i> <span>Dark Mode</span>
+                </button>
+                <div class="mobile-language-switcher">
+                    <button class="active" data-lang="en">EN</button>
+                    <button data-lang="fr">FR</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 data-i18n="about.title">About ABTRONIX</h1>
+            <p data-i18n="about.subtitle">Learn about our mission, values, and the team behind our innovative technology solutions</p>
+        </div>
+    </section>
+
+    <!-- About Intro -->
+    <section class="about-intro">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 data-i18n="about.intro.title">Your Trusted Technology Partner</h2>
+                    <p data-i18n="about.intro.p1">ABTRONIX is a Montreal-based technology firm providing comprehensive IT consulting, cybersecurity services, web and software development, and IT training solutions.</p>
+                    <p data-i18n="about.intro.p2">Founded in 2018, we've grown from a small startup to a trusted partner for businesses across Quebec and Ontario. Our mission is to help organizations remain secure, connected, and efficient through innovative digital solutions tailored to specific business needs.</p>
+                    <p data-i18n="about.intro.p3">With a bilingual team serving clients across diverse industries, we combine technical expertise with business acumen to deliver measurable results that drive growth and operational excellence.</p>
+                    
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">150+</div>
+                            <div class="stat-text" data-i18n="about.stats.projects">Projects Completed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-text" data-i18n="about.stats.clients">Happy Clients</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">5+</div>
+                            <div class="stat-text" data-i18n="about.stats.experience">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="ABTRONIX Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Values -->
+    <section class="mission-values">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="about.mission.title">Our Mission & Values</h2>
+                <p data-i18n="about.mission.subtitle">The principles that guide everything we do</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 data-i18n="about.values.security.title">Security First</h3>
+                    <p data-i18n="about.values.security.description">We prioritize the security and integrity of our clients' systems and data in every solution we deliver.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 data-i18n="about.values.innovation.title">Innovation</h3>
+                    <p data-i18n="about.values.innovation.description">We stay at the forefront of technology trends to deliver cutting-edge solutions that provide competitive advantages.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 data-i18n="about.values.partnership.title">Partnership</h3>
+                    <p data-i18n="about.values.partnership.description">We build long-term relationships with our clients, becoming an extension of their team and sharing in their success.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 data-i18n="about.values.learning.title">Continuous Learning</h3>
+                    <p data-i18n="about.values.learning.description">We invest in ongoing education and certifications to ensure we're always delivering the most current solutions.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 data-i18n="about.values.bilingual.title">Bilingual Excellence</h3>
+                    <p data-i18n="about.values.bilingual.description">We serve our diverse client base in both English and French, ensuring clear communication and understanding.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-i18n="about.values.results.title">Measurable Results</h3>
+                    <p data-i18n="about.values.results.description">We focus on delivering solutions that provide tangible business value and measurable return on investment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="leadership-team">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="about.team.title">Our Leadership Team</h2>
+                <p data-i18n="about.team.subtitle">Meet the experts driving our success</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Alexandre Tremblay">
+                    </div>
+                    <div class="member-info">
+                        <h3>Alexandre Tremblay</h3>
+                        <div class="member-role" data-i18n="about.team.ceo">CEO & Founder</div>
+                        <p class="member-bio" data-i18n="about.team.ceo.bio">With over 15 years in the technology industry, Alexandre founded ABTRONIX to bridge the gap between complex technology and business needs.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Sophie Chen">
+                    </div>
+                    <div class="member-info">
+                        <h3>Sophie Chen</h3>
+                        <div class="member-role" data-i18n="about.team.cto">CTO</div>
+                        <p class="member-bio" data-i18n="about.team.cto.bio">Sophie leads our technical team with expertise in cybersecurity and cloud infrastructure, ensuring our solutions are secure and scalable.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=761&q=80" alt="Élise Martin">
+                    </div>
+                    <div class="member-info">
+                        <h3>Élise Martin</h3>
+                        <div class="member-role" data-i18n="about.team.director">Director of Client Services</div>
+                        <p class="member-bio" data-i18n="about.team.director.bio">Élise ensures our clients receive exceptional service and that our solutions align perfectly with their business objectives.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Marc Dubois">
+                    </div>
+                    <div class="member-info">
+                        <h3>Marc Dubois</h3>
+                        <div class="member-role" data-i18n="about.team.training">Head of Training & Development</div>
+                        <p class="member-bio" data-i18n="about.team.training.bio">Marc develops our IT training programs, helping businesses and professionals build the skills needed for digital transformation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="about.testimonials.title">Client Testimonials</h2>
+                <p data-i18n="about.testimonials.subtitle">What our clients say about working with us</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        <p data-i18n="about.testimonials.text">ABTRONIX transformed our cybersecurity posture and helped us achieve compliance with Law 25. Their team was professional, knowledgeable, and delivered beyond our expectations.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Jean-Luc Bouchard">
+                        </div>
+                        <div class="author-info">
+                            <h4>Jean-Luc Bouchard</h4>
+                            <div class="author-company" data-i18n="about.testimonials.company">CFO, Manufacturing Solutions Inc.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 data-i18n="about.cta.title">Ready to Transform Your Business?</h2>
+            <p data-i18n="about.cta.subtitle">Partner with ABTRONIX to secure your digital future and drive innovation in your organization.</p>
+            <a href="contact.html" class="btn btn-accent" data-i18n="about.cta.button">Get Your Free Consultation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ABTRONIX</h3>
+                    <p data-i18n="footer.description">Helping organizations remain secure, connected, and efficient through innovative digital solutions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 data-i18n="footer.services">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html" data-i18n="services.cybersecurity.title">Cybersecurity</a></li>
+                        <li><a href="services.html" data-i18n="services.itConsulting.title">IT Consulting</a></li>
+                        <li><a href="services.html" data-i18n="services.development.title">Web Development</a></li>
+                        <li><a href="services.html" data-i18n="services.training.title">IT Training</a></li>
+                        <li><a href="services.html" data-i18n="services.business.title">Business Consulting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-i18n="footer.quickLinks">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                        <li><a href="services.html" data-i18n="nav.services">Services</a></li>
+                        <li><a href="about.html" data-i18n="nav.about">About</a></li>
+                        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                        <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-i18n="footer.newsletter">Newsletter</h3>
+                    <p data-i18n="footer.newsletterDesc">Subscribe to our newsletter for the latest updates in cybersecurity and IT trends.</p>
+                    <form class="newsletter-form">
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your email address" data-i18n-placeholder="footer.emailPlaceholder" required>
+                        </div>
+                        <button type="submit" class="btn btn-accent" style="width: 100%;" data-i18n="footer.subscribe">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ABTRONIX. <span data-i18n="footer.rights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Live Chat -->
+    <div class="live-chat">
+        <div class="chat-button">
+            <i class="fas fa-comments"></i>
+        </div>
+    </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                // Navigation
+                "nav.home": "Home",
+                "nav.services": "Services",
+                "nav.about": "About",
+                "nav.contact": "Contact",
+                
+                // About page
+                "about.title": "About ABTRONIX",
+                "about.subtitle": "Learn about our mission, values, and the team behind our innovative technology solutions",
+                "about.intro.title": "Your Trusted Technology Partner",
+                "about.intro.p1": "ABTRONIX is a Montreal-based technology firm providing comprehensive IT consulting, cybersecurity services, web and software development, and IT training solutions.",
+                "about.intro.p2": "Founded in 2018, we've grown from a small startup to a trusted partner for businesses across Quebec and Ontario. Our mission is to help organizations remain secure, connected, and efficient through innovative digital solutions tailored to specific business needs.",
+                "about.intro.p3": "With a bilingual team serving clients across diverse industries, we combine technical expertise with business acumen to deliver measurable results that drive growth and operational excellence.",
+                "about.stats.projects": "Projects Completed",
+                "about.stats.clients": "Happy Clients",
+                "about.stats.experience": "Years Experience",
+                
+                // Mission & Values
+                "about.mission.title": "Our Mission & Values",
+                "about.mission.subtitle": "The principles that guide everything we do",
+                "about.values.security.title": "Security First",
+                "about.values.security.description": "We prioritize the security and integrity of our clients' systems and data in every solution we deliver.",
+                "about.values.innovation.title": "Innovation",
+                "about.values.innovation.description": "We stay at the forefront of technology trends to deliver cutting-edge solutions that provide competitive advantages.",
+                "about.values.partnership.title": "Partnership",
+                "about.values.partnership.description": "We build long-term relationships with our clients, becoming an extension of their team and sharing in their success.",
+                "about.values.learning.title": "Continuous Learning",
+                "about.values.learning.description": "We invest in ongoing education and certifications to ensure we're always delivering the most current solutions.",
+                "about.values.bilingual.title": "Bilingual Excellence",
+                "about.values.bilingual.description": "We serve our diverse client base in both English and French, ensuring clear communication and understanding.",
+                "about.values.results.title": "Measurable Results",
+                "about.values.results.description": "We focus on delivering solutions that provide tangible business value and measurable return on investment.",
+                
+                // Team
+                "about.team.title": "Our Leadership Team",
+                "about.team.subtitle": "Meet the experts driving our success",
+                "about.team.ceo": "CEO & Founder",
+                "about.team.ceo.bio": "With over 15 years in the technology industry, Alexandre founded ABTRONIX to bridge the gap between complex technology and business needs.",
+                "about.team.cto": "CTO",
+                "about.team.cto.bio": "Sophie leads our technical team with expertise in cybersecurity and cloud infrastructure, ensuring our solutions are secure and scalable.",
+                "about.team.director": "Director of Client Services",
+                "about.team.director.bio": "Élise ensures our clients receive exceptional service and that our solutions align perfectly with their business objectives.",
+                "about.team.training": "Head of Training & Development",
+                "about.team.training.bio": "Marc develops our IT training programs, helping businesses and professionals build the skills needed for digital transformation.",
+                
+                // Testimonials
+                "about.testimonials.title": "Client Testimonials",
+                "about.testimonials.subtitle": "What our clients say about working with us",
+                "about.testimonials.text": "ABTRONIX transformed our cybersecurity posture and helped us achieve compliance with Law 25. Their team was professional, knowledgeable, and delivered beyond our expectations.",
+                "about.testimonials.company": "CFO, Manufacturing Solutions Inc.",
+                
+                // CTA
+                "about.cta.title": "Ready to Transform Your Business?",
+                "about.cta.subtitle": "Partner with ABTRONIX to secure your digital future and drive innovation in your organization.",
+                "about.cta.button": "Get Your Free Consultation",
+                
+                // Footer
+                "footer.description": "Helping organizations remain secure, connected, and efficient through innovative digital solutions.",
+                "footer.services": "Services",
+                "footer.quickLinks": "Quick Links",
+                "footer.newsletter": "Newsletter",
+                "footer.newsletterDesc": "Subscribe to our newsletter for the latest updates in cybersecurity and IT trends.",
+                "footer.emailPlaceholder": "Your email address",
+                "footer.subscribe": "Subscribe",
+                "footer.privacy": "Privacy Policy",
+                "footer.rights": "All rights reserved.",
+                
+                // Services
+                "services.cybersecurity.title": "Cybersecurity",
+                "services.itConsulting.title": "IT Consulting",
+                "services.development.title": "Web Development",
+                "services.training.title": "IT Training",
+                "services.business.title": "Business Consulting"
+            },
+            fr: {
+                // Navigation
+                "nav.home": "Accueil",
+                "nav.services": "Services",
+                "nav.about": "À propos",
+                "nav.contact": "Contact",
+                
+                // About page
+                "about.title": "À propos d'ABTRONIX",
+                "about.subtitle": "Découvrez notre mission, nos valeurs et l'équipe derrière nos solutions technologiques innovantes",
+                "about.intro.title": "Votre partenaire technologique de confiance",
+                "about.intro.p1": "ABTRONIX est une entreprise technologique basée à Montréal offrant des services complets de conseil en TI, cybersécurité, développement web et logiciel, et formation en TI.",
+                "about.intro.p2": "Fondée en 2018, nous sommes passés d'une petite startup à un partenaire de confiance pour les entreprises du Québec et de l'Ontario. Notre mission est d'aider les organisations à rester sécurisées, connectées et efficaces grâce à des solutions numériques innovantes adaptées à leurs besoins spécifiques.",
+                "about.intro.p3": "Avec une équipe bilingue desservant des clients dans divers secteurs, nous combinons l'expertise technique et le sens des affaires pour fournir des résultats mesurables qui stimulent la croissance et l'excellence opérationnelle.",
+                "about.stats.projects": "Projets Complétés",
+                "about.stats.clients": "Clients Satisfaits",
+                "about.stats.experience": "Années d'Expérience",
+                
+                // Mission & Values
+                "about.mission.title": "Notre Mission et Valeurs",
+                "about.mission.subtitle": "Les principes qui guident tout ce que nous faisons",
+                "about.values.security.title": "Sécurité d'abord",
+                "about.values.security.description": "Nous priorisons la sécurité et l'intégrité des systèmes et données de nos clients dans chaque solution que nous livrons.",
+                "about.values.innovation.title": "Innovation",
+                "about.values.innovation.description": "Nous restons à l'avant-garde des tendances technologiques pour offrir des solutions de pointe qui procurent des avantages concurrentiels.",
+                "about.values.partnership.title": "Partenariat",
+                "about.values.partnership.description": "Nous construisons des relations à long terme avec nos clients, devenant une extension de leur équipe et partageant leur succès.",
+                "about.values.learning.title": "Apprentissage continu",
+                "about.values.learning.description": "Nous investissons dans l'éducation continue et les certifications pour garantir que nous offrons toujours les solutions les plus actuelles.",
+                "about.values.bilingual.title": "Excellence bilingue",
+                "about.values.bilingual.description": "Nous desservons notre clientèle diversifiée en anglais et en français, assurant une communication et une compréhension claires.",
+                "about.values.results.title": "Résultats mesurables",
+                "about.values.results.description": "Nous nous concentrons sur la livraison de solutions qui offrent une valeur commerciale tangible et un retour sur investissement mesurable.",
+                
+                // Team
+                "about.team.title": "Notre équipe de direction",
+                "about.team.subtitle": "Rencontrez les experts qui pilotent notre succès",
+                "about.team.ceo": "PDG et Fondateur",
+                "about.team.ceo.bio": "Avec plus de 15 ans d'expérience dans l'industrie technologique, Alexandre a fondé ABTRONIX pour combler le fossé entre la technologie complexe et les besoins commerciaux.",
+                "about.team.cto": "Directeur technique",
+                "about.team.cto.bio": "Sophie dirige notre équipe technique avec une expertise en cybersécurité et infrastructure cloud, assurant que nos solutions sont sécurisées et évolutives.",
+                "about.team.director": "Directrice des services clients",
+                "about.team.director.bio": "Élise veille à ce que nos clients reçoivent un service exceptionnel et que nos solutions s'alignent parfaitement sur leurs objectifs commerciaux.",
+                "about.team.training": "Responsable de la formation et du développement",
+                "about.team.training.bio": "Marc développe nos programmes de formation en TI, aidant les entreprises et les professionnels à acquérir les compétences nécessaires à la transformation numérique.",
+                
+                // Testimonials
+                "about.testimonials.title": "Témoignages clients",
+                "about.testimonials.subtitle": "Ce que nos clients disent de travailler avec nous",
+                "about.testimonials.text": "ABTRONIX a transformé notre posture de cybersécurité et nous a aidés à atteindre la conformité avec la Loi 25. Leur équipe était professionnelle, compétente et a livré au-delà de nos attentes.",
+                "about.testimonials.company": "CFO, Manufacturing Solutions Inc.",
+                
+                // CTA
+                "about.cta.title": "Prêt à transformer votre entreprise?",
+                "about.cta.subtitle": "Partenairez avec ABTRONIX pour sécuriser votre avenir numérique et stimuler l'innovation dans votre organisation.",
+                "about.cta.button": "Obtenez votre consultation gratuite",
+                
+                // Footer
+                "footer.description": "Aider les organisations à rester sécurisées, connectées et efficaces grâce à des solutions numériques innovantes.",
+                "footer.services": "Services",
+                "footer.quickLinks": "Liens rapides",
+                "footer.newsletter": "Bulletin d'information",
+                "footer.newsletterDesc": "Abonnez-vous à notre bulletin d'information pour les dernières mises à jour en cybersécurité et tendances TI.",
+                "footer.emailPlaceholder": "Votre adresse email",
+                "footer.subscribe": "S'abonner",
+                "footer.privacy": "Politique de confidentialité",
+                "footer.rights": "Tous droits réservés.",
+                
+                // Services
+                "services.cybersecurity.title": "Cybersécurité",
+                "services.itConsulting.title": "Conseil en TI",
+                "services.development.title": "Développement Web",
+                "services.training.title": "Formation en TI",
+                "services.business.title": "Conseil en affaires"
+            }
+        };
+
+        // Current language
+        let currentLang = 'en';
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+        
+        // Language Switcher
+        const languageButtons = document.querySelectorAll('.language-switcher button, .mobile-language-switcher button');
+        
+        languageButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                languageButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Change language
+                const lang = button.getAttribute('data-lang');
+                changeLanguage(lang);
+            });
+        });
+        
+        // Function to change language
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // Update placeholder texts
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[lang] && translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                }
+            });
+        }
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or default to light
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            body.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            mobileThemeToggle.innerHTML = '<i class="fas fa-sun"></i> <span>Light Mode</span>';
+        }
+        
+        themeToggle.addEventListener('click', toggleTheme);
+        mobileThemeToggle.addEventListener('click', toggleTheme);
+        
+        function toggleTheme() {
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                mobileThemeToggle.innerHTML = '<i class="fas fa-moon"></i> <span>Dark Mode</span>';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                mobileThemeToggle.innerHTML = '<i class="fas fa-sun"></i> <span>Light Mode</span>';
+            }
+        }
+        
+        // Newsletter Form Submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = newsletterForm.querySelector('input[type="email"]').value;
+            
+            // In a real implementation, this would subscribe the user to a newsletter
+            alert(currentLang === 'en' 
+                ? `Thank you for subscribing with ${email}! You will receive our updates soon.`
+                : `Merci de vous être abonné avec ${email}! Vous recevrez bientôt nos mises à jour.`);
+            
+            // Reset form
+            newsletterForm.reset();
+        });
+        
+        // Live Chat Button
+        const chatButton = document.querySelector('.chat-button');
+        
+        chatButton.addEventListener('click', () => {
+            alert(currentLang === 'en'
+                ? 'Live chat feature would open here. In a real implementation, this would connect to a live chat service.'
+                : 'La fonction de chat en direct s\'ouvrirait ici. Dans une implémentation réelle, cela se connecterait à un service de chat en direct.');
+        });
+    </script>
+</body>
+</html>

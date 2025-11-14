@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - ABTRONIX | IT Consulting & Cybersecurity</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1E3A8A;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --background: #F9FAFB;
+            --text: #111827;
+            --white: #FFFFFF;
+            --gray-light: #E5E7EB;
+            --gray: #6B7280;
+            --card-bg: #FFFFFF;
+            --footer-bg: #1E3A8A;
+            --header-bg: #FFFFFF;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --primary: #3B82F6;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --background: #111827;
+            --text: #F9FAFB;
+            --white: #1F2937;
+            --gray-light: #374151;
+            --gray: #9CA3AF;
+            --card-bg: #1F2937;
+            --footer-bg: #111827;
+            --header-bg: #1F2937;
+            --shadow: rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background-color: var(--background);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            background-color: #d97706;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--header-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-right: 1rem;
+            transition: color 0.3s;
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+        }
+
+        .language-switcher {
+            display: flex;
+            margin-left: 1rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .language-switcher button {
+            background: var(--white);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            padding: 0.5rem 0.75rem;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+
+        .language-switcher button.active {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background-color: var(--header-bg);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            padding: 0 1.5rem;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 1rem;
+        }
+
+        .mobile-nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            display: block;
+            padding: 0.5rem 0;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .mobile-nav-links a:hover, .mobile-nav-links a.active {
+            color: var(--primary);
+        }
+
+        .mobile-controls {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .mobile-language-switcher {
+            display: flex;
+            border: 1px solid var(--gray-light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .mobile-language-switcher button {
+            background: var(--white);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            padding: 0.5rem 0.75rem;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+
+        .mobile-language-switcher button.active {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+            color: var(--white);
+            padding: 8rem 0 4rem;
+            margin-top: 70px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Services Overview */
+        .services-overview {
+            background-color: var(--card-bg);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px var(--shadow);
+        }
+
+        .service-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .service-icon i {
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        /* Service Details */
+        .service-details {
+            background-color: var(--background);
+        }
+
+        .service-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .service-tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .service-tab.active {
+            color: var(--primary);
+        }
+
+        .service-tab.active:after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .service-tab:hover {
+            color: var(--primary);
+        }
+
+        .service-content {
+            display: none;
+        }
+
+        .service-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .service-detail-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .service-detail-text {
+            flex: 1;
+        }
+
+        .service-detail-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .service-detail-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .service-features {
+            margin: 2rem 0;
+        }
+
+        .service-features h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .features-list li:before {
+            content: '✓';
+            color: var(--secondary);
+            font-weight: bold;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Process Section */
+        .process-section {
+            background-color: var(--card-bg);
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .process-steps:before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--gray-light);
+            z-index: 1;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            border: 5px solid var(--card-bg);
+        }
+
+        .step-content h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .cta-section h2 {
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+            bottom: -8px;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Newsletter Form */
+        .newsletter-form {
+            margin-top: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 0.375rem;
+            background-color: var(--white);
+            color: var(--text);
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Live Chat */
+        .live-chat {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-button i {
+            font-size: 1.5rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                max-width: 720px;
+            }
+            
+            .service-detail-content {
+                flex-direction: column;
+            }
+            
+            .service-detail-text {
+                margin-bottom: 2rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .process-steps:before {
+                display: none;
+            }
+            
+            .nav-links li {
+                margin-left: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                max-width: 540px;
+            }
+            
+            .nav-links, .header-controls {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .service-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .service-tab {
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid var(--gray-light);
+            }
+            
+            .service-tab.active:after {
+                display: none;
+            }
+            
+            .page-header {
+                padding: 6rem 0 3rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .page-header p {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .section-title {
+                margin-bottom: 2rem;
+            }
+            
+            .service-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-column h3:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .header-container {
+                padding: 1rem;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            h3 {
+                font-size: 1.3rem;
+            }
+            
+            .service-card {
+                padding: 1.5rem 1rem;
+            }
+            
+            .service-icon {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .service-icon i {
+                font-size: 1.5rem;
+            }
+            
+            .step-number {
+                width: 60px;
+                height: 60px;
+                font-size: 1.2rem;
+            }
+            
+            .mobile-controls {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .mobile-language-switcher {
+                align-self: center;
+            }
+            
+            .live-chat {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            
+            .chat-button {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .chat-button i {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container container">
+            <div class="logo">
+                <h1>AB<span>TRONIX</span></h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-controls">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="language-switcher">
+                    <button class="active" data-lang="en">EN</button>
+                    <button data-lang="fr">FR</button>
+                </div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu">
+            <ul class="mobile-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="mobile-controls">
+                <button class="theme-toggle" id="mobileThemeToggle">
+                    <i class="fas fa-moon"></i> <span>Dark Mode</span>
+                </button>
+                <div class="mobile-language-switcher">
+                    <button class="active" data-lang="en">EN</button>
+                    <button data-lang="fr">FR</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 data-i18n="services.title">Our Services</h1>
+            <p data-i18n="services.subtitle">Comprehensive IT solutions to secure, modernize, and transform your business</p>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="services-overview">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="services.areas.title">Our Service Areas</h2>
+                <p data-i18n="services.areas.subtitle">We offer a complete range of technology services to meet your business needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 data-i18n="services.cybersecurity.title">Cybersecurity</h3>
+                    <p data-i18n="services.cybersecurity.description">Protect your business from digital threats with comprehensive security solutions and compliance management.</p>
+                    <a href="#cybersecurity" class="btn btn-outline" data-i18n="services.learnMore">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 data-i18n="services.itConsulting.title">IT Consulting</h3>
+                    <p data-i18n="services.itConsulting.description">Strategic technology guidance to optimize your infrastructure and drive digital transformation.</p>
+                    <a href="#it-consulting" class="btn btn-outline" data-i18n="services.learnMore">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 data-i18n="services.development.title">Web & Software Development</h3>
+                    <p data-i18n="services.development.description">Custom digital solutions from websites to enterprise applications that drive business growth.</p>
+                    <a href="#development" class="btn btn-outline" data-i18n="services.learnMore">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 data-i18n="services.training.title">IT Training</h3>
+                    <p data-i18n="services.training.description">Professional certification courses and digital literacy training to upskill your team.</p>
+                    <a href="#training" class="btn btn-outline" data-i18n="services.learnMore">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-i18n="services.business.title">Business Consulting</h3>
+                    <p data-i18n="services.business.description">Process automation and digital strategy to optimize operations and drive growth.</p>
+                    <a href="#business" class="btn btn-outline" data-i18n="services.learnMore">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Details -->
+    <section class="service-details">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="services.details.title">Service Details</h2>
+                <p data-i18n="services.details.subtitle">Explore our comprehensive service offerings in detail</p>
+            </div>
+            
+            <div class="service-tabs">
+                <button class="service-tab active" data-service="cybersecurity" data-i18n="services.cybersecurity.title">Cybersecurity</button>
+                <button class="service-tab" data-service="it-consulting" data-i18n="services.itConsulting.title">IT Consulting</button>
+                <button class="service-tab" data-service="development" data-i18n="services.development.title">Web & Software Development</button>
+                <button class="service-tab" data-service="training" data-i18n="services.training.title">IT Training</button>
+                <button class="service-tab" data-service="business" data-i18n="services.business.title">Business Consulting</button>
+            </div>
+            
+            <!-- Cybersecurity Service -->
+            <div id="cybersecurity" class="service-content active">
+                <div class="service-detail-content">
+                    <div class="service-detail-text">
+                        <h3 data-i18n="services.cybersecurity.detail.title">Comprehensive Cybersecurity Solutions</h3>
+                        <p data-i18n="services.cybersecurity.detail.description">Protect your business from evolving digital threats with our end-to-end cybersecurity services. We help you build a resilient security posture that safeguards your data, systems, and reputation.</p>
+                        
+                        <div class="service-features">
+                            <h4 data-i18n="services.features">Our Cybersecurity Services Include:</h4>
+                            <ul class="features-list">
+                                <li data-i18n="services.cybersecurity.feature1">Security Risk Assessments & Audits</li>
+                                <li data-i18n="services.cybersecurity.feature2">Threat Detection & Prevention Systems</li>
+                                <li data-i18n="services.cybersecurity.feature3">Compliance Management (Law 25, PIPEDA, GDPR)</li>
+                                <li data-i18n="services.cybersecurity.feature4">Incident Response & Recovery Planning</li>
+                                <li data-i18n="services.cybersecurity.feature5">Security Awareness Training</li>
+                                <li data-i18n="services.cybersecurity.feature6">Network Security & Firewall Management</li>
+                                <li data-i18n="services.cybersecurity.feature7">Endpoint Protection & Mobile Security</li>
+                                <li data-i18n="services.cybersecurity.feature8">Cloud Security Configuration</li>
+                            </ul>
+                        </div>
+                        
+                        <p data-i18n="services.cybersecurity.detail.conclusion">Our cybersecurity experts work with you to identify vulnerabilities, implement robust security controls, and ensure compliance with industry regulations. We provide ongoing monitoring and support to keep your business protected against emerging threats.</p>
+                        
+                        <a href="contact.html" class="btn btn-primary" data-i18n="services.cybersecurity.cta">Get Security Assessment</a>
+                    </div>
+                    <div class="service-detail-image">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Cybersecurity Services">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- IT Consulting Service -->
+            <div id="it-consulting" class="service-content">
+                <div class="service-detail-content">
+                    <div class="service-detail-text">
+                        <h3 data-i18n="services.itConsulting.detail.title">Strategic IT Consulting</h3>
+                        <p data-i18n="services.itConsulting.detail.description">Transform your technology infrastructure with our expert IT consulting services. We help you align technology with business objectives to drive efficiency, reduce costs, and enable growth.</p>
+                        
+                        <div class="service-features">
+                            <h4 data-i18n="services.features">Our IT Consulting Services Include:</h4>
+                            <ul class="features-list">
+                                <li data-i18n="services.itConsulting.feature1">IT Infrastructure Assessment & Planning</li>
+                                <li data-i18n="services.itConsulting.feature2">Cloud Migration & Optimization</li>
+                                <li data-i18n="services.itConsulting.feature3">Digital Transformation Strategy</li>
+                                <li data-i18n="services.itConsulting.feature4">IT Governance & Policy Development</li>
+                                <li data-i18n="services.itConsulting.feature5">Technology Roadmapping</li>
+                                <li data-i18n="services.itConsulting.feature6">Vendor Management & Procurement</li>
+                                <li data-i18n="services.itConsulting.feature7">System Integration & Modernization</li>
+                                <li data-i18n="services.itConsulting.feature8">IT Budgeting & Cost Optimization</li>
+                            </ul>
+                        </div>
+                        
+                        <p data-i18n="services.itConsulting.detail.conclusion">Our consultants become an extension of your team, providing strategic guidance and practical solutions to optimize your technology investments. We help you navigate complex technology decisions and implement solutions that deliver measurable business value.</p>
+                        
+                        <a href="contact.html" class="btn btn-primary" data-i18n="services.itConsulting.cta">Schedule IT Consultation</a>
+                    </div>
+                    <div class="service-detail-image">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="IT Consulting Services">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Web & Software Development Service -->
+            <div id="development" class="service-content">
+                <div class="service-detail-content">
+                    <div class="service-detail-text">
+                        <h3 data-i18n="services.development.detail.title">Custom Web & Software Development</h3>
+                        <p data-i18n="services.development.detail.description">Bring your digital vision to life with our custom development services. We create robust, scalable, and user-friendly solutions that solve business challenges and drive growth.</p>
+                        
+                        <div class="service-features">
+                            <h4 data-i18n="services.features">Our Development Services Include:</h4>
+                            <ul class="features-list">
+                                <li data-i18n="services.development.feature1">Custom Website Development</li>
+                                <li data-i18n="services.development.feature2">Web Application Development</li>
+                                <li data-i18n="services.development.feature3">E-commerce Solutions</li>
+                                <li data-i18n="services.development.feature4">Mobile App Development</li>
+                                <li data-i18n="services.development.feature5">Enterprise Software Solutions</li>
+                                <li data-i18n="services.development.feature6">API Development & Integration</li>
+                                <li data-i18n="services.development.feature7">Database Design & Management</li>
+                                <li data-i18n="services.development.feature8">UI/UX Design & Optimization</li>
+                            </ul>
+                        </div>
+                        
+                        <p data-i18n="services.development.detail.conclusion">Our development team uses modern technologies and agile methodologies to deliver high-quality solutions on time and within budget. We focus on creating intuitive user experiences and scalable architectures that grow with your business.</p>
+                        
+                        <a href="contact.html" class="btn btn-primary" data-i18n="services.development.cta">Start Your Project</a>
+                    </div>
+                    <div class="service-detail-image">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Web Development Services">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- IT Training Service -->
+            <div id="training" class="service-content">
+                <div class="service-detail-content">
+                    <div class="service-detail-text">
+                        <h3 data-i18n="services.training.detail.title">Comprehensive IT Training</h3>
+                        <p data-i18n="services.training.detail.description">Upskill your team with our comprehensive IT training programs. We offer courses ranging from professional certifications to end-user digital literacy, delivered by industry experts.</p>
+                        
+                        <div class="service-features">
+                            <h4 data-i18n="services.features">Our Training Programs Include:</h4>
+                            <ul class="features-list">
+                                <li data-i18n="services.training.feature1">Cybersecurity Certification Training</li>
+                                <li data-i18n="services.training.feature2">Cloud Platform Certifications (AWS, Azure, GCP)</li>
+                                <li data-i18n="services.training.feature3">Programming & Development Courses</li>
+                                <li data-i18n="services.training.feature4">IT Infrastructure & Networking</li>
+                                <li data-i18n="services.training.feature5">Digital Literacy for End Users</li>
+                                <li data-i18n="services.training.feature6">Data Analytics & Visualization</li>
+                                <li data-i18n="services.training.feature7">Project Management Certifications</li>
+                                <li data-i18n="services.training.feature8">Custom Corporate Training Programs</li>
+                            </ul>
+                        </div>
+                        
+                        <p data-i18n="services.training.detail.conclusion">Our training programs are designed to build practical skills that can be immediately applied in the workplace. We offer flexible delivery options including in-person, virtual, and self-paced learning to meet your team's needs and schedule.</p>
+                        
+                        <a href="contact.html" class="btn btn-primary" data-i18n="services.training.cta">Explore Training Options</a>
+                    </div>
+                    <div class="service-detail-image">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="IT Training Services">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Business Consulting Service -->
+            <div id="business" class="service-content">
+                <div class="service-detail-content">
+                    <div class="service-detail-text">
+                        <h3 data-i18n="services.business.detail.title">Strategic Business Consulting</h3>
+                        <p data-i18n="services.business.detail.description">Drive business transformation with our strategic consulting services. We help you optimize processes, implement automation, and develop digital strategies that create competitive advantage.</p>
+                        
+                        <div class="service-features">
+                            <h4 data-i18n="services.features">Our Business Consulting Services Include:</h4>
+                            <ul class="features-list">
+                                <li data-i18n="services.business.feature1">Business Process Automation</li>
+                                <li data-i18n="services.business.feature2">Digital Strategy Development</li>
+                                <li data-i18n="services.business.feature3">IT Governance & Framework Design</li>
+                                <li data-i18n="services.business.feature4">Change Management & Adoption</li>
+                                <li data-i18n="services.business.feature5">Performance Measurement & KPIs</li>
+                                <li data-i18n="services.business.feature6">Technology Business Case Development</li>
+                                <li data-i18n="services.business.feature7">Digital Transformation Roadmapping</li>
+                                <li data-i18n="services.business.feature8">Continuous Improvement Programs</li>
+                            </ul>
+                        </div>
+                        
+                        <p data-i18n="services.business.detail.conclusion">Our business consultants combine technology expertise with business acumen to help you identify opportunities for improvement, implement effective solutions, and measure the impact on your bottom line. We focus on creating sustainable change that delivers lasting value.</p>
+                        
+                        <a href="contact.html" class="btn btn-primary" data-i18n="services.business.cta">Discuss Business Strategy</a>
+                    </div>
+                    <div class="service-detail-image">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Business Consulting Services">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="process.title">Our Process</h2>
+                <p data-i18n="process.subtitle">How we deliver successful technology solutions</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 data-i18n="process.step1.title">Discovery & Assessment</h3>
+                        <p data-i18n="process.step1.description">We begin by understanding your business needs, challenges, and objectives through detailed analysis and consultation.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 data-i18n="process.step2.title">Strategy & Planning</h3>
+                        <p data-i18n="process.step2.description">We develop a comprehensive strategy and detailed project plan tailored to your specific requirements and timeline.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 data-i18n="process.step3.title">Implementation</h3>
+                        <p data-i18n="process.step3.description">Our expert team executes the plan using industry best practices and the latest technologies to deliver optimal results.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 data-i18n="process.step4.title">Support & Optimization</h3>
+                        <p data-i18n="process.step4.description">We provide ongoing support, monitoring, and optimization to ensure your solution continues to deliver value.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 data-i18n="cta.title">Ready to Transform Your Business?</h2>
+            <p data-i18n="cta.subtitle">Contact us today to discuss how our services can help secure, modernize, and grow your organization.</p>
+            <a href="contact.html" class="btn btn-accent" data-i18n="cta.button">Get Your Free Consultation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ABTRONIX</h3>
+                    <p data-i18n="footer.description">Helping organizations remain secure, connected, and efficient through innovative digital solutions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 data-i18n="footer.services">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#cybersecurity" data-i18n="services.cybersecurity.title">Cybersecurity</a></li>
+                        <li><a href="#it-consulting" data-i18n="services.itConsulting.title">IT Consulting</a></li>
+                        <li><a href="#development" data-i18n="services.development.title">Web Development</a></li>
+                        <li><a href="#training" data-i18n="services.training.title">IT Training</a></li>
+                        <li><a href="#business" data-i18n="services.business.title">Business Consulting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-i18n="footer.quickLinks">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                        <li><a href="services.html" data-i18n="nav.services">Services</a></li>
+                        <li><a href="about.html" data-i18n="nav.about">About</a></li>
+                        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                        <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-i18n="footer.newsletter">Newsletter</h3>
+                    <p data-i18n="footer.newsletterDesc">Subscribe to our newsletter for the latest updates in cybersecurity and IT trends.</p>
+                    <form class="newsletter-form">
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your email address" data-i18n-placeholder="footer.emailPlaceholder" required>
+                        </div>
+                        <button type="submit" class="btn btn-accent" style="width: 100%;" data-i18n="footer.subscribe">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ABTRONIX. <span data-i18n="footer.rights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Live Chat -->
+    <div class="live-chat">
+        <div class="chat-button">
+            <i class="fas fa-comments"></i>
+        </div>
+    </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                // Navigation
+                "nav.home": "Home",
+                "nav.services": "Services",
+                "nav.about": "About",
+                "nav.contact": "Contact",
+                
+                // Services page
+                "services.title": "Our Services",
+                "services.subtitle": "Comprehensive IT solutions to secure, modernize, and transform your business",
+                "services.areas.title": "Our Service Areas",
+                "services.areas.subtitle": "We offer a complete range of technology services to meet your business needs",
+                "services.learnMore": "Learn More",
+                "services.details.title": "Service Details",
+                "services.details.subtitle": "Explore our comprehensive service offerings in detail",
+                "services.features": "Our Services Include:",
+                
+                // Service cards
+                "services.cybersecurity.title": "Cybersecurity",
+                "services.cybersecurity.description": "Protect your business from digital threats with comprehensive security solutions and compliance management.",
+                "services.itConsulting.title": "IT Consulting",
+                "services.itConsulting.description": "Strategic technology guidance to optimize your infrastructure and drive digital transformation.",
+                "services.development.title": "Web & Software Development",
+                "services.development.description": "Custom digital solutions from websites to enterprise applications that drive business growth.",
+                "services.training.title": "IT Training",
+                "services.training.description": "Professional certification courses and digital literacy training to upskill your team.",
+                "services.business.title": "Business Consulting",
+                "services.business.description": "Process automation and digital strategy to optimize operations and drive growth.",
+                
+                // Service details
+                "services.cybersecurity.detail.title": "Comprehensive Cybersecurity Solutions",
+                "services.cybersecurity.detail.description": "Protect your business from evolving digital threats with our end-to-end cybersecurity services. We help you build a resilient security posture that safeguards your data, systems, and reputation.",
+                "services.cybersecurity.feature1": "Security Risk Assessments & Audits",
+                "services.cybersecurity.feature2": "Threat Detection & Prevention Systems",
+                "services.cybersecurity.feature3": "Compliance Management (Law 25, PIPEDA, GDPR)",
+                "services.cybersecurity.feature4": "Incident Response & Recovery Planning",
+                "services.cybersecurity.feature5": "Security Awareness Training",
+                "services.cybersecurity.feature6": "Network Security & Firewall Management",
+                "services.cybersecurity.feature7": "Endpoint Protection & Mobile Security",
+                "services.cybersecurity.feature8": "Cloud Security Configuration",
+                "services.cybersecurity.detail.conclusion": "Our cybersecurity experts work with you to identify vulnerabilities, implement robust security controls, and ensure compliance with industry regulations. We provide ongoing monitoring and support to keep your business protected against emerging threats.",
+                "services.cybersecurity.cta": "Get Security Assessment",
+                
+                "services.itConsulting.detail.title": "Strategic IT Consulting",
+                "services.itConsulting.detail.description": "Transform your technology infrastructure with our expert IT consulting services. We help you align technology with business objectives to drive efficiency, reduce costs, and enable growth.",
+                "services.itConsulting.feature1": "IT Infrastructure Assessment & Planning",
+                "services.itConsulting.feature2": "Cloud Migration & Optimization",
+                "services.itConsulting.feature3": "Digital Transformation Strategy",
+                "services.itConsulting.feature4": "IT Governance & Policy Development",
+                "services.itConsulting.feature5": "Technology Roadmapping",
+                "services.itConsulting.feature6": "Vendor Management & Procurement",
+                "services.itConsulting.feature7": "System Integration & Modernization",
+                "services.itConsulting.feature8": "IT Budgeting & Cost Optimization",
+                "services.itConsulting.detail.conclusion": "Our consultants become an extension of your team, providing strategic guidance and practical solutions to optimize your technology investments. We help you navigate complex technology decisions and implement solutions that deliver measurable business value.",
+                "services.itConsulting.cta": "Schedule IT Consultation",
+                
+                "services.development.detail.title": "Custom Web & Software Development",
+                "services.development.detail.description": "Bring your digital vision to life with our custom development services. We create robust, scalable, and user-friendly solutions that solve business challenges and drive growth.",
+                "services.development.feature1": "Custom Website Development",
+                "services.development.feature2": "Web Application Development",
+                "services.development.feature3": "E-commerce Solutions",
+                "services.development.feature4": "Mobile App Development",
+                "services.development.feature5": "Enterprise Software Solutions",
+                "services.development.feature6": "API Development & Integration",
+                "services.development.feature7": "Database Design & Management",
+                "services.development.feature8": "UI/UX Design & Optimization",
+                "services.development.detail.conclusion": "Our development team uses modern technologies and agile methodologies to deliver high-quality solutions on time and within budget. We focus on creating intuitive user experiences and scalable architectures that grow with your business.",
+                "services.development.cta": "Start Your Project",
+                
+                "services.training.detail.title": "Comprehensive IT Training",
+                "services.training.detail.description": "Upskill your team with our comprehensive IT training programs. We offer courses ranging from professional certifications to end-user digital literacy, delivered by industry experts.",
+                "services.training.feature1": "Cybersecurity Certification Training",
+                "services.training.feature2": "Cloud Platform Certifications (AWS, Azure, GCP)",
+                "services.training.feature3": "Programming & Development Courses",
+                "services.training.feature4": "IT Infrastructure & Networking",
+                "services.training.feature5": "Digital Literacy for End Users",
+                "services.training.feature6": "Data Analytics & Visualization",
+                "services.training.feature7": "Project Management Certifications",
+                "services.training.feature8": "Custom Corporate Training Programs",
+                "services.training.detail.conclusion": "Our training programs are designed to build practical skills that can be immediately applied in the workplace. We offer flexible delivery options including in-person, virtual, and self-paced learning to meet your team's needs and schedule.",
+                "services.training.cta": "Explore Training Options",
+                
+                "services.business.detail.title": "Strategic Business Consulting",
+                "services.business.detail.description": "Drive business transformation with our strategic consulting services. We help you optimize processes, implement automation, and develop digital strategies that create competitive advantage.",
+                "services.business.feature1": "Business Process Automation",
+                "services.business.feature2": "Digital Strategy Development",
+                "services.business.feature3": "IT Governance & Framework Design",
+                "services.business.feature4": "Change Management & Adoption",
+                "services.business.feature5": "Performance Measurement & KPIs",
+                "services.business.feature6": "Technology Business Case Development",
+                "services.business.feature7": "Digital Transformation Roadmapping",
+                "services.business.feature8": "Continuous Improvement Programs",
+                "services.business.detail.conclusion": "Our business consultants combine technology expertise with business acumen to help you identify opportunities for improvement, implement effective solutions, and measure the impact on your bottom line. We focus on creating sustainable change that delivers lasting value.",
+                "services.business.cta": "Discuss Business Strategy",
+                
+                // Process section
+                "process.title": "Our Process",
+                "process.subtitle": "How we deliver successful technology solutions",
+                "process.step1.title": "Discovery & Assessment",
+                "process.step1.description": "We begin by understanding your business needs, challenges, and objectives through detailed analysis and consultation.",
+                "process.step2.title": "Strategy & Planning",
+                "process.step2.description": "We develop a comprehensive strategy and detailed project plan tailored to your specific requirements and timeline.",
+                "process.step3.title": "Implementation",
+                "process.step3.description": "Our expert team executes the plan using industry best practices and the latest technologies to deliver optimal results.",
+                "process.step4.title": "Support & Optimization",
+                "process.step4.description": "We provide ongoing support, monitoring, and optimization to ensure your solution continues to deliver value.",
+                
+                // CTA section
+                "cta.title": "Ready to Transform Your Business?",
+                "cta.subtitle": "Contact us today to discuss how our services can help secure, modernize, and grow your organization.",
+                "cta.button": "Get Your Free Consultation",
+                
+                // Footer
+                "footer.description": "Helping organizations remain secure, connected, and efficient through innovative digital solutions.",
+                "footer.services": "Services",
+                "footer.quickLinks": "Quick Links",
+                "footer.newsletter": "Newsletter",
+                "footer.newsletterDesc": "Subscribe to our newsletter for the latest updates in cybersecurity and IT trends.",
+                "footer.emailPlaceholder": "Your email address",
+                "footer.subscribe": "Subscribe",
+                "footer.privacy": "Privacy Policy",
+                "footer.rights": "All rights reserved."
+            },
+            fr: {
+                // Navigation
+                "nav.home": "Accueil",
+                "nav.services": "Services",
+                "nav.about": "À propos",
+                "nav.contact": "Contact",
+                
+                // Services page
+                "services.title": "Nos Services",
+                "services.subtitle": "Solutions informatiques complètes pour sécuriser, moderniser et transformer votre entreprise",
+                "services.areas.title": "Nos Domaines de Services",
+                "services.areas.subtitle": "Nous offrons une gamme complète de services technologiques pour répondre aux besoins de votre entreprise",
+                "services.learnMore": "En savoir plus",
+                "services.details.title": "Détails des Services",
+                "services.details.subtitle": "Explorez nos offres de services complètes en détail",
+                "services.features": "Nos services incluent:",
+                
+                // Service cards
+                "services.cybersecurity.title": "Cybersécurité",
+                "services.cybersecurity.description": "Protégez votre entreprise contre les menaces numériques avec des solutions de sécurité complètes et la gestion de la conformité.",
+                "services.itConsulting.title": "Conseil en TI",
+                "services.itConsulting.description": "Conseils technologiques stratégiques pour optimiser votre infrastructure et piloter la transformation numérique.",
+                "services.development.title": "Développement Web et Logiciel",
+                "services.development.description": "Solutions numériques personnalisées, des sites Web aux applications d'entreprise qui stimulent la croissance de l'entreprise.",
+                "services.training.title": "Formation en TI",
+                "services.training.description": "Cours de certification professionnelle et formation en littératie numérique pour perfectionner votre équipe.",
+                "services.business.title": "Conseil en Affaires",
+                "services.business.description": "Automatisation des processus et stratégie numérique pour optimiser les opérations et stimuler la croissance.",
+                
+                // Service details
+                "services.cybersecurity.detail.title": "Solutions Complètes de Cybersécurité",
+                "services.cybersecurity.detail.description": "Protégez votre entreprise contre les menaces numériques en évolution avec nos services de cybersécurité de bout en bout. Nous vous aidons à construire une posture de sécurité résiliente qui protège vos données, systèmes et réputation.",
+                "services.cybersecurity.feature1": "Évaluations et audits des risques de sécurité",
+                "services.cybersecurity.feature2": "Systèmes de détection et de prévention des menaces",
+                "services.cybersecurity.feature3": "Gestion de la conformité (Loi 25, PIPEDA, GDPR)",
+                "services.cybersecurity.feature4": "Planification de la réponse aux incidents et de la reprise",
+                "services.cybersecurity.feature5": "Formation à la sensibilisation à la sécurité",
+                "services.cybersecurity.feature6": "Sécurité réseau et gestion des pare-feu",
+                "services.cybersecurity.feature7": "Protection des terminaux et sécurité mobile",
+                "services.cybersecurity.feature8": "Configuration de la sécurité cloud",
+                "services.cybersecurity.detail.conclusion": "Nos experts en cybersécurité travaillent avec vous pour identifier les vulnérabilités, mettre en œuvre des contrôles de sécurité robustes et assurer la conformité avec les réglementations de l'industrie. Nous fournissons une surveillance et un support continus pour protéger votre entreprise contre les menaces émergentes.",
+                "services.cybersecurity.cta": "Obtenir une évaluation de sécurité",
+                
+                "services.itConsulting.detail.title": "Conseil Stratégique en TI",
+                "services.itConsulting.detail.description": "Transformez votre infrastructure technologique avec nos services de conseil en TI experts. Nous vous aidons à aligner la technologie sur les objectifs commerciaux pour améliorer l'efficacité, réduire les coûts et permettre la croissance.",
+                "services.itConsulting.feature1": "Évaluation et planification de l'infrastructure TI",
+                "services.itConsulting.feature2": "Migration et optimisation cloud",
+                "services.itConsulting.feature3": "Stratégie de transformation numérique",
+                "services.itConsulting.feature4": "Gouvernance TI et développement de politiques",
+                "services.itConsulting.feature5": "Feuille de route technologique",
+                "services.itConsulting.feature6": "Gestion des fournisseurs et approvisionnement",
+                "services.itConsulting.feature7": "Intégration et modernisation des systèmes",
+                "services.itConsulting.feature8": "Budgétisation TI et optimisation des coûts",
+                "services.itConsulting.detail.conclusion": "Nos consultants deviennent une extension de votre équipe, fournissant des conseils stratégiques et des solutions pratiques pour optimiser vos investissements technologiques. Nous vous aidons à naviguer dans des décisions technologiques complexes et à mettre en œuvre des solutions qui offrent une valeur commerciale mesurable.",
+                "services.itConsulting.cta": "Planifier une consultation TI",
+                
+                "services.development.detail.title": "Développement Web et Logiciel Personnalisé",
+                "services.development.detail.description": "Donnez vie à votre vision numérique avec nos services de développement personnalisés. Nous créons des solutions robustes, évolutives et conviviales qui résolvent les défis commerciaux et stimulent la croissance.",
+                "services.development.feature1": "Développement de sites Web personnalisés",
+                "services.development.feature2": "Développement d'applications Web",
+                "services.development.feature3": "Solutions de commerce électronique",
+                "services.development.feature4": "Développement d'applications mobiles",
+                "services.development.feature5": "Solutions logicielles d'entreprise",
+                "services.development.feature6": "Développement et intégration d'API",
+                "services.development.feature7": "Conception et gestion de bases de données",
+                "services.development.feature8": "Conception et optimisation UI/UX",
+                "services.development.detail.conclusion": "Notre équipe de développement utilise des technologies modernes et des méthodologies agiles pour fournir des solutions de haute qualité à temps et dans le budget. Nous nous concentrons sur la création d'expériences utilisateur intuitives et d'architectures évolutives qui grandissent avec votre entreprise.",
+                "services.development.cta": "Démarrer votre projet",
+                
+                "services.training.detail.title": "Formation Complète en TI",
+                "services.training.detail.description": "Perfectionnez votre équipe avec nos programmes de formation complets en TI. Nous proposons des cours allant des certifications professionnelles à la littératie numérique des utilisateurs finaux, dispensés par des experts de l'industrie.",
+                "services.training.feature1": "Formation à la certification en cybersécurité",
+                "services.training.feature2": "Certifications de plateforme cloud (AWS, Azure, GCP)",
+                "services.training.feature3": "Cours de programmation et développement",
+                "services.training.feature4": "Infrastructure et réseautage TI",
+                "services.training.feature5": "Littératie numérique pour les utilisateurs finaux",
+                "services.training.feature6": "Analyse et visualisation de données",
+                "services.training.feature7": "Certifications en gestion de projet",
+                "services.training.feature8": "Programmes de formation d'entreprise personnalisés",
+                "services.training.detail.conclusion": "Nos programmes de formation sont conçus pour développer des compétences pratiques qui peuvent être immédiatement appliquées sur le lieu de travail. Nous proposons des options de livraison flexibles, y compris l'apprentissage en personne, virtuel et à son propre rythme pour répondre aux besoins et à l'emploi du temps de votre équipe.",
+                "services.training.cta": "Explorer les options de formation",
+                
+                "services.business.detail.title": "Conseil Stratégique en Affaires",
+                "services.business.detail.description": "Pilotez la transformation de votre entreprise avec nos services de conseil stratégique. Nous vous aidons à optimiser les processus, à mettre en œuvre l'automatisation et à développer des stratégies numériques qui créent un avantage concurrentiel.",
+                "services.business.feature1": "Automatisation des processus métier",
+                "services.business.feature2": "Développement de stratégie numérique",
+                "services.business.feature3": "Gouvernance TI et conception de cadre",
+                "services.business.feature4": "Gestion du changement et adoption",
+                "services.business.feature5": "Mesure de la performance et KPI",
+                "services.business.feature6": "Développement de cas d'affaires technologiques",
+                "services.business.feature7": "Feuille de route de transformation numérique",
+                "services.business.feature8": "Programmes d'amélioration continue",
+                "services.business.detail.conclusion": "Nos consultants en affaires combinent l'expertise technologique avec le sens des affaires pour vous aider à identifier les opportunités d'amélioration, mettre en œuvre des solutions efficaces et mesurer l'impact sur votre résultat net. Nous nous concentrons sur la création d'un changement durable qui offre une valeur durable.",
+                "services.business.cta": "Discuter de la stratégie d'entreprise",
+                
+                // Process section
+                "process.title": "Notre Processus",
+                "process.subtitle": "Comment nous livrons des solutions technologiques réussies",
+                "process.step1.title": "Découverte et Évaluation",
+                "process.step1.description": "Nous commençons par comprendre vos besoins commerciaux, défis et objectifs grâce à une analyse détaillée et une consultation.",
+                "process.step2.title": "Stratégie et Planification",
+                "process.step2.description": "Nous développons une stratégie complète et un plan de projet détaillé adapté à vos exigences spécifiques et à votre calendrier.",
+                "process.step3.title": "Mise en Œuvre",
+                "process.step3.description": "Notre équipe d'experts exécute le plan en utilisant les meilleures pratiques de l'industrie et les dernières technologies pour fournir des résultats optimaux.",
+                "process.step4.title": "Support et Optimisation",
+                "process.step4.description": "Nous fournissons un support, une surveillance et une optimisation continus pour garantir que votre solution continue à offrir de la valeur.",
+                
+                // CTA section
+                "cta.title": "Prêt à Transformer Votre Entreprise?",
+                "cta.subtitle": "Contactez-nous dès aujourd'hui pour discuter de la façon dont nos services peuvent aider à sécuriser, moderniser et développer votre organisation.",
+                "cta.button": "Obtenir une Consultation Gratuite",
+                
+                // Footer
+                "footer.description": "Aider les organisations à rester sécurisées, connectées et efficaces grâce à des solutions numériques innovantes.",
+                "footer.services": "Services",
+                "footer.quickLinks": "Liens Rapides",
+                "footer.newsletter": "Bulletin d'information",
+                "footer.newsletterDesc": "Abonnez-vous à notre bulletin d'information pour les dernières mises à jour en cybersécurité et tendances TI.",
+                "footer.emailPlaceholder": "Votre adresse email",
+                "footer.subscribe": "S'abonner",
+                "footer.privacy": "Politique de confidentialité",
+                "footer.rights": "Tous droits réservés."
+            }
+        };
+
+        // Current language
+        let currentLang = 'en';
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+        
+        // Language Switcher
+        const languageButtons = document.querySelectorAll('.language-switcher button, .mobile-language-switcher button');
+        
+        languageButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                languageButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Change language
+                const lang = button.getAttribute('data-lang');
+                changeLanguage(lang);
+            });
+        });
+        
+        // Function to change language
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // Update placeholder texts
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[lang] && translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                }
+            });
+        }
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or default to light
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            body.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            mobileThemeToggle.innerHTML = '<i class="fas fa-sun"></i> <span>Light Mode</span>';
+        }
+        
+        themeToggle.addEventListener('click', toggleTheme);
+        mobileThemeToggle.addEventListener('click', toggleTheme);
+        
+        function toggleTheme() {
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                mobileThemeToggle.innerHTML = '<i class="fas fa-moon"></i> <span>Dark Mode</span>';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                mobileThemeToggle.innerHTML = '<i class="fas fa-sun"></i> <span>Light Mode</span>';
+            }
+        }
+        
+        // Service Tabs
+        const serviceTabs = document.querySelectorAll('.service-tab');
+        const serviceContents = document.querySelectorAll('.service-content');
+        
+        serviceTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const serviceId = tab.getAttribute('data-service');
+                
+                // Remove active class from all tabs and contents
+                serviceTabs.forEach(t => t.classList.remove('active'));
+                serviceContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.getElementById(serviceId).classList.add('active');
+            });
+        });
+        
+        // Newsletter Form Submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = newsletterForm.querySelector('input[type="email"]').value;
+            
+            // In a real implementation, this would subscribe the user to a newsletter
+            alert(currentLang === 'en' 
+                ? `Thank you for subscribing with ${email}! You will receive our updates soon.`
+                : `Merci de vous être abonné avec ${email}! Vous recevrez bientôt nos mises à jour.`);
+            
+            // Reset form
+            newsletterForm.reset();
+        });
+        
+        // Live Chat Button
+        const chatButton = document.querySelector('.chat-button');
+        
+        chatButton.addEventListener('click', () => {
+            alert(currentLang === 'en'
+                ? 'Live chat feature would open here. In a real implementation, this would connect to a live chat service.'
+                : 'La fonction de chat en direct s\'ouvrirait ici. Dans une implémentation réelle, cela se connecterait à un service de chat en direct.');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.remove('active');
+                    
+                    // If it's a service link, activate the corresponding tab
+                    if (targetId.startsWith('#') && targetId !== '#') {
+                        const serviceId = targetId.substring(1);
+                        const correspondingTab = document.querySelector(`.service-tab[data-service="${serviceId}"]`);
+                        
+                        if (correspondingTab) {
+                            serviceTabs.forEach(t => t.classList.remove('active'));
+                            serviceContents.forEach(c => c.classList.remove('active'));
+                            
+                            correspondingTab.classList.add('active');
+                            targetElement.classList.add('active');
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
